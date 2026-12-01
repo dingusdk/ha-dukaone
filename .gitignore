@@ -1,4 +1,9 @@
-.devcontainer/secrets.yaml
+secrets.yaml
 __pycache__
-.config
 www
+
+# Home Assistant configuration
+config/*
+!config/configuration.yaml
+custom_components/*
+!custom_components/ihcviewer/*

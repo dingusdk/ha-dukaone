@@ -1,0 +1,17 @@
+homeassistant:
+  name: Home
+  unit_system: metric
+  time_zone: Europe/Copenhagen
+
+default_config:
+
+frontend:
+config:
+system_health:
+configurator:
+api:
+
+logger:
+  default: info
+  logs:
+    custom_components.dukaone: debug
