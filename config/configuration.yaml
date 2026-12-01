@@ -3,17 +3,15 @@ homeassistant:
   unit_system: metric
   time_zone: Europe/Copenhagen
 
+default_config:
+
 frontend:
 config:
 system_health:
 configurator:
-http:
 api:
 
-#debugpy:
-#  wait: true
-
 logger:
-  default: warning
+  default: info
   logs:
     custom_components.dukaone: debug

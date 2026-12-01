@@ -2,13 +2,15 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Python: Home Assistant",
-            "type": "python",
+            "name": "Home Assistant: Debug Custom Integration",
+            "type": "debugpy",
             "request": "launch",
-            "program": "/usr/local/python/bin/hass",
+            "module": "homeassistant",
+            "justMyCode": false,
             "args": [
+                "--debug",
                 "-c",
-                "${workspaceFolder}/.config"
+                "${workspaceFolder}/config"
             ]
         }
     ]
