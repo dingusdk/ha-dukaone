@@ -3,6 +3,7 @@
 DOMAIN = "dukaone"
 
 CONF_STATICIP = "static_ip"
+CONF_INCLUDE_FRONTEND = "include_frontend"
 
 ATTR_MODE = "mode"
 ATTR_MANUAL_SPEED = "manual_speed"

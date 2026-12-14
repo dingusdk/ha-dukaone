@@ -1,23 +1,34 @@
 """Config flow for Duka One integration."""
 
 import logging
-import voluptuous as vol
+from typing import TYPE_CHECKING, Any
 
-from homeassistant import config_entries, exceptions
+import probatio
+import voluptuous as vol
+from homeassistant import exceptions
+from homeassistant.config_entries import (
+    ConfigEntry,
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlow,
+)
 from homeassistant.const import (
     CONF_DEVICE_ID,
     CONF_IP_ADDRESS,
     CONF_NAME,
     CONF_PASSWORD,
 )
-from homeassistant.core import HomeAssistant
+from homeassistant.core import callback
 
-from .const import DOMAIN, CONF_STATICIP
 from . import DukaEntityComponent
+from .const import CONF_INCLUDE_FRONTEND, CONF_STATICIP, DOMAIN
+
+if TYPE_CHECKING:
+    from homeassistant.core import HomeAssistant
 
 _LOGGER = logging.getLogger(__name__)
 
-DATA_SCHEMA = vol.Schema(
+DATA_SCHEMA = probatio.Schema(
     {
         vol.Required(CONF_NAME): str,
         vol.Required(CONF_DEVICE_ID): str,
@@ -28,8 +39,8 @@ DATA_SCHEMA = vol.Schema(
 )
 
 
-def dovalidate(hass: HomeAssistant, user_input):
-    """Validate if we can connect to the device"""
+def dovalidate(hass: HomeAssistant, user_input: dict[str, Any]) -> None:
+    """Validate if we can connect to the device."""
     if DOMAIN not in hass.data:
         hass.data[DOMAIN] = DukaEntityComponent(hass)
     component: DukaEntityComponent = hass.data[DOMAIN]
@@ -44,16 +55,24 @@ def dovalidate(hass: HomeAssistant, user_input):
         raise CannotConnect()
     if user_input[CONF_STATICIP]:
         user_input[CONF_IP_ADDRESS] = device.ip_address
-    return
 
 
-class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+class DukaConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle a config flow for Duka One."""
 
     VERSION = 1
-    CONNECTION_CLASS = config_entries.CONN_CLASS_LOCAL_PUSH
 
-    async def async_step_user(self, user_input=None):
+    @staticmethod
+    @callback
+    def async_get_options_flow(
+        _config_entry: ConfigEntry,
+    ) -> OptionsFlow:
+        """Create the options flow."""
+        return DukaOptionsFlow()
+
+    async def async_step_user(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
         """Handle the initial step."""
         errors = {}
         if user_input is not None:
@@ -73,6 +92,33 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         return self.async_show_form(
             step_id="user", data_schema=DATA_SCHEMA, errors=errors
         )
+
+
+class DukaOptionsFlow(OptionsFlow):
+    """Handle options flow for Duka One."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Manage the options."""
+        duka: DukaEntityComponent = self.hass.data[DOMAIN]
+        include_frontend = duka.store.data.get(CONF_INCLUDE_FRONTEND, True)
+        if user_input is not None:
+            register_frontend = (
+                not include_frontend and user_input[CONF_INCLUDE_FRONTEND]
+            )
+            duka.store.data[CONF_INCLUDE_FRONTEND] = user_input[CONF_INCLUDE_FRONTEND]
+            await duka.store.async_save(duka.store.data)
+            if register_frontend:
+                await duka.register_frontend(self.hass)
+            return self.async_create_entry(title="", data={})
+
+        schema = probatio.Schema(
+            {
+                vol.Required(CONF_INCLUDE_FRONTEND, default=include_frontend): bool,
+            }
+        )
+        return self.async_show_form(step_id="init", data_schema=schema)
 
 
 class CannotConnect(exceptions.HomeAssistantError):
