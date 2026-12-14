@@ -8,9 +8,10 @@
     "fan"
   ],
   "domain": "dukaone",
-  "version": "2026.09.0",
+  "version": "2026.12.0",
   "homeassistant": "2024.1.0",
   "name": "Duka One",
+  "iot_class": "local_push",
   "config_flow": true,
   "ssdp": [],
   "zeroconf": [],
