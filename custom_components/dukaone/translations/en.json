@@ -17,5 +17,16 @@
             }
         }
     },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Duka One Options",
+                "description": "Including the frontend will require a refresh of the browser frontend. Excluding the frontend will also require a restart of Home Assistant. ",
+                "data": {
+                    "include_frontend": "Include frontend card"
+                }
+            }
+        }
+    },
     "title": "Duka One"
 }
