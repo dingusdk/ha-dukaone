@@ -4,5 +4,6 @@ set -e
 
 cd "$(dirname "$0")/.."
 
+sudo apt install npm -y
 python3 -m pip install --upgrade pip
 python3 -m pip install --requirement requirements.txt
