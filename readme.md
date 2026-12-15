@@ -4,13 +4,30 @@
 
 This is a Duka One custom component for Home Assistant.
 
-To use it, the easist way is to install it with [HACS](https://hacs.xyz). Add this repo as a Custom Repository in HACS and install it.
+To use it, the easist way is to install it using "Marketplace" in Home assistantwith. Add this repository as a Custom Repository in marketplkace, and install it.
 
-Without HACS you will have to place the custom_components folder in your HA configuration folder.
+To add a duka one device to Home assistant go to configuration|Integrations and click the "+" in the lower right corner. Then find the "Duka One" in the list.
 
-To add a duka one to Home assistant go to configuration|Integrations and click the "+" in the lower right corner. Then find the "Duka One" in the list.
+In the dialog enter a name for the device and the device id. You can find the device id in the mobile app for Duka One. If you know the IP of the device you can enter it. Or you can enter the broardcast address of your subnet (like 192.168.0.255). You can also leave it empty and the integration will try to broadcast and find the device. (Note this does not always works - depending on you network and Home Assistant setup).
 
-In the dialog enter a name for the device and the device id. You can find the device id in the mobile app for Duka One. If you know the IP of the device you can enter it. Or you can enter the broardcast address of your subnet (like 192.168.0.255). You can also leave it empty and the integration will try to broadcast and find the device. (Note this does not always works - depending on you network and Home Assistant setup). 
+# Frontend card and features for mode and speed
+
+In the options for the integration you can include frontend - on by default.
+
+The dukaone card looks like this:
+
+![dukaone card](./images/dukaone-card.png)
+
+There are buttons for mode,speed and a slider for manual speed (not shown here).
+Each can be enabled and disabled in the UI.
+
+(This is based on the duka-controle-entity-row, that will no longer be maintained)
+
+The mode and speed buttons can also be added to the HA build in tile card as features:
+
+![Features](./images/dukaone-feature.png)
+
+
 
 # Extra device attributes
 
