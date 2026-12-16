@@ -1,12 +1,20 @@
 # Home Assistant Duka One Integration
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/custom-components/hacs)
+This is a Duka One custom component for Home Assistant. It adds the extra feature of the duka one ventilation to a regular HA fan.
 
-This is a Duka One custom component for Home Assistant.
+# Installation
 
-To use it, the easist way is to install it using "Marketplace" in Home assistantwith. Add this repository as a Custom Repository in marketplkace, and install it.
+To use it, the easist way is to install it using "Marketplace" in Home assistant 2026.12.2 or later.
+Add this repository as a Custom Repository in Home assistant marketplace, and install it.
 
-To add a duka one device to Home assistant go to configuration|Integrations and click the "+" in the lower right corner. Then find the "Duka One" in the list.
+My Home Assistant shortcut:<br/>
+[![Open your Home Assistant instance and add this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=dingusdk&repository=ha-dukaone&category=integration)
+
+# Setup
+To add a duka one device to Home assistant go to configuration|Integrations and click the "+" in the lower right corner. Then find the "Duka One" in the list or use the My Home Assistant shortcut:
+
+[![Add the dukaone integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=dukaone)
+
 
 In the dialog enter a name for the device and the device id. You can find the device id in the mobile app for Duka One. If you know the IP of the device you can enter it. Or you can enter the broardcast address of your subnet (like 192.168.0.255). You can also leave it empty and the integration will try to broadcast and find the device. (Note this does not always works - depending on you network and Home Assistant setup).
 
