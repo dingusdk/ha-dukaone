@@ -78,6 +78,8 @@ See the developer tools|Actions for parameters for each action.
 
 # If you want to support me
 
+Give this repository a star or 
+
 [![Buy Me A Pizza](images/buymepizza.png)](https://buymeacoffee.com/dingusdk)
 
 # License
