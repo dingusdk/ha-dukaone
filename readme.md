@@ -76,6 +76,7 @@ The dukaone integration provide these actions:
 
 See the developer tools|Actions for parameters for each action.
 
+# If you want to support me
 
 [![Buy Me A Pizza](images/buymepizza.png)](https://buymeacoffee.com/dingusdk)
 
