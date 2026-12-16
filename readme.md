@@ -1,4 +1,3 @@
-# Home Assistant Duka One Integration
 
 This is a Duka One custom component for Home Assistant. It adds the extra feature of the duka one ventilation to a regular HA fan.
 
@@ -76,6 +75,9 @@ The dukaone integration provide these actions:
 * reset_filter_timer
 
 See the developer tools|Actions for parameters for each action.
+
+
+[![Buy Me A Pizza](images/buymepizza.png)](https://buymeacoffee.com/dingusdk)
 
 # License
 
