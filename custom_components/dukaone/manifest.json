@@ -18,6 +18,6 @@
   "homekit": {},
   "documentation": "https://github.com/dingusdk/ha-dukaone",
   "requirements": [
-    "dukaonesdk==1.0.8"
+    "dukaonesdk==1.0.9"
   ]
 }
